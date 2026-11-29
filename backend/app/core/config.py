@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     PORT: int = 8000
     HOST: str = "0.0.0.0"
     APP_NAME: str = "DocuMind AI"
+    VERSION: str = "0.3.0"
     API_V1_STR: str = "/api/v1"
     ALLOWED_ORIGINS: Union[List[str], str] = [
         "http://localhost:5173",

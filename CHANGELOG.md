@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0] - 2026-11-29
+
+### Added
+- **TASK-101 (FastAPI Application Foundation & Asynchronous Lifespan):**
+  - Created central FastAPI application factory and entry point [backend/app/main.py](file:///d:/project/DocuMind-AI/backend/app/main.py) with `@asynccontextmanager` lifespan management.
+  - Reconciled MongoDB lifecycle hooks: connects `AsyncMongoClient` during startup and cleanly closes the connection pool during shutdown without unawaited coroutines or socket leaks.
+  - Implemented decoupled liveness and readiness monitoring:
+    - `GET /health`: In-memory liveness probe responding in < 10ms with zero external I/O.
+    - `GET /ready`: Bounded asynchronous readiness probe checking MongoDB Atlas (`mongodb.ping()`), Ollama (`httpx.AsyncClient` with 2.0s timeout), and embedding configuration without loading ONNX weights into RAM during requests.
+    - `GET /api/v1/system/health`: Backward-compatible API documentation alias returning detailed structured telemetry.
+  - Implemented standard exception handlers for `StarletteHTTPException` and generic unhandled exceptions to guarantee consistent JSON error envelopes and prevent credential or stack trace leakage.
+  - Created automated ASGI test suite [backend/tests/integration/test_app_lifespan.py](file:///d:/project/DocuMind-AI/backend/tests/integration/test_app_lifespan.py) with genuine async lifespan management and air-gapped mocks (7 passed).
+
+---
+
 ## [0.2.1] - 2026-11-29
 
 ### Added
