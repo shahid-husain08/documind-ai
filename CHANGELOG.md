@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.4.0] - 2026-11-29
+
+### Added
+- **TASK-102 (Pydantic Domain Models for User, Organization, Workspace, and Membership):**
+  - Implemented core BSON and ObjectId handling in [backend/app/models/common.py](file:///d:/project/DocuMind-AI/backend/app/models/common.py):
+    - `PyObjectId` via custom `_ObjectIdPydanticAnnotation` implementing `__get_pydantic_core_schema__` and `__get_pydantic_json_schema__`, enabling transparent validation of BSON `ObjectId` and 24-char hex strings across all models without requiring `arbitrary_types_allowed=True` on request models.
+    - `MongoBaseModel` with `populate_by_name=True` bridging MongoDB `_id` and Python `id`.
+    - `TimestampMixin` providing UTC `created_at` and `updated_at`.
+    - `slugify()` utility for deterministic URL-safe organization slug generation.
+  - Implemented User domain models in [backend/app/models/user.py](file:///d:/project/DocuMind-AI/backend/app/models/user.py):
+    - `UserBase` with strict `email` normalization (lowercase, stripped) and `full_name` whitespace trimming.
+    - `UserCreate` with password complexity enforcement (>=8 characters, uppercase, lowercase, numeric digit).
+    - `UserLogin` for authentication payloads.
+    - `UserInDB` for MongoDB `users` collection containing `hashed_password` (never plaintext).
+    - `UserResponse` public projection strictly omitting all password fields.
+  - Implemented Organization domain models in [backend/app/models/organization.py](file:///d:/project/DocuMind-AI/backend/app/models/organization.py):
+    - `OrgSettings` supporting default quotas (`max_file_size_mb=25`, allowed MIME types).
+    - `OrganizationCreate` with automatic deterministic slug generation if omitted.
+    - `OrganizationInDB` and `OrganizationResponse`.
+  - Implemented Workspace domain models in [backend/app/models/workspace.py](file:///d:/project/DocuMind-AI/backend/app/models/workspace.py):
+    - `WorkspaceCreate` requiring valid `org_id` and non-empty `name`.
+    - `WorkspaceUpdate` validating non-empty payload and preserving partial update semantics using `model_fields_set` via `to_update_dict()`.
+    - `WorkspaceInDB` and `WorkspaceResponse`.
+  - Implemented Membership domain models in [backend/app/models/membership.py](file:///d:/project/DocuMind-AI/backend/app/models/membership.py):
+    - `UserRole` enum (`"Owner"`, `"Admin"`, `"Member"`, `"Viewer"`).
+    - `MembershipCreate`, `MembershipUpdate`, `MembershipInDB`, and `MembershipResponse`.
+  - Created comprehensive unit test suite in [backend/tests/unit/test_domain_models.py](file:///d:/project/DocuMind-AI/backend/tests/unit/test_domain_models.py) verifying BSON validation, password complexity, slugification, partial updates, and response field security (13 tests passing).
+  - Pinned `email-validator==2.4.0` in [backend/requirements.txt](file:///d:/project/DocuMind-AI/backend/requirements.txt).
+  - Corrected `.gitignore` to prevent global `models/` pattern from hiding `backend/app/models/`.
+
+---
+
 ## [0.3.0] - 2026-11-29
 
 ### Added

@@ -30,7 +30,7 @@
 | Task ID | Task Description | Dependencies | Priority | Status | Acceptance Criteria Reference | Relevant Docs |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | **TASK-101** | Implement MongoDB connection lifecycle via `AsyncMongoClient` in `backend/app/database/mongodb.py` | TASK-004 | P0 | COMPLETED | FastAPI startup and shutdown hooks connect/disconnect cleanly without synchronous blocking. | `database_schema.md`, `Architecture.md` |
-| **TASK-102** | Implement Pydantic domain models for User, Org, Workspace, Membership | TASK-002 | P0 | PENDING | Schema validation passes all BSON type invariants. | `database_schema.md` |
+| **TASK-102** | Implement Pydantic domain models for User, Org, Workspace, Membership | TASK-002 | P0 | COMPLETED | Schema validation passes all BSON type invariants; 13 unit tests pass. | `database_schema.md` |
 | **TASK-103** | Implement security utilities: bcrypt password hashing & JWT token generation/decoding | TASK-002 | P0 | PENDING | `AC-AUTH-01`: bcrypt >= 12 rounds, JWT HS256 expiry. | `SECURITY.md` |
 | **TASK-104** | Build User Registration & Login endpoints (`/api/v1/auth/*`) | TASK-102, TASK-103 | P0 | PENDING | `AC-AUTH-01`: Auto-creates default Org & Workspace with Owner role. | `API_documentation.md` |
 | **TASK-105** | Implement Auth & Tenant Isolation Dependency Injection (`get_current_tenant`) | TASK-104 | P0 | PENDING | `AC-AUTH-02`: Rejects cross-tenant access with 403. | `SECURITY.md`, `Architecture.md` |
