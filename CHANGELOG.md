@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.1] - 2026-11-29
+
+### Added
+- **TASK-003 (Ollama & Model Verification):**
+  - Verified local Ollama daemon (version `0.40.19`) running at `http://localhost:11434`.
+  - Confirmed `qwen2.5:3b` (Q4_K_M quantization, 1.93 GB) available without re-downloading.
+  - Benchmarked CPU generation performance: Cold load latency 32.7s; warm generation duration 12.37s at ~5.0 tokens/sec.
+  - Documented `OLLAMA_BASE_URL`, `OLLAMA_HOST`, `OLLAMA_MODEL`, and `OLLAMA_NUM_CTX=4096` in `.env.example`.
+- **FastEmbed Multilingual Model Validation:**
+  - Verified native FastEmbed model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384-dim, Apache 2.0). Downloaded and cached ONNX model weights locally. Confirmed exact 384 dimensions.
+  - Documented model registry analysis: `intfloat/multilingual-e5-small` requires custom registry definition, whereas `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` runs out-of-the-box natively.
+- **TASK-004 (MongoDB Async Module & Vector Search Blueprint):**
+  - Created centralized configuration module [backend/app/core/config.py](file:///d:/project/DocuMind-AI/backend/app/core/config.py) using `pydantic-settings`.
+  - Implemented asynchronous database layer [backend/app/database/mongodb.py](file:///d:/project/DocuMind-AI/backend/app/database/mongodb.py) using official PyMongo Async API (`from pymongo import AsyncMongoClient`) with clean startup/shutdown hooks.
+  - Created verification suite [backend/test_mongodb_atlas.py](file:///d:/project/DocuMind-AI/backend/test_mongodb_atlas.py) testing async ping, database selection, collection access, and vector index definition blueprint (`vector_index_chunks`).
+
+---
+
 ## [0.2.0] - 2026-11-29
 
 ### Added

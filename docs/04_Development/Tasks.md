@@ -20,8 +20,8 @@
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | **TASK-001** | Initialize Git repository & root configuration files (`.gitignore`, `.env.example`, `README.md`) | None | P0 | COMPLETED | Git repo initialized; sensitive files ignored. | `README.md`, `.gitignore` |
 | **TASK-002** | Create backend `requirements.txt` with pinned dependencies (`pymongo>=4.9.0,<5.0.0`, `fastapi`, `fastembed`, etc.) | None | P0 | COMPLETED | Clean install in virtual environment without conflicts. | `DEVELOPMENT_SETUP.md`, `Tech_stack.md` |
-| **TASK-003** | Verify Ollama daemon and local `qwen2.5:3b` model pull | None | P0 | PENDING | `ollama run qwen2.5:3b` generates output on CPU. | `DEVELOPMENT_SETUP.md` |
-| **TASK-004** | Set up MongoDB Atlas M0 cluster & configure connection string | None | P0 | PENDING | Successful async connection ping via PyMongo Async API (`AsyncMongoClient`). | `DEVELOPMENT_SETUP.md`, `database_schema.md` |
+| **TASK-003** | Verify Ollama daemon and local `qwen2.5:3b` model pull | None | P0 | COMPLETED | `ollama run qwen2.5:3b` generates output on CPU. | `DEVELOPMENT_SETUP.md` |
+| **TASK-004** | Set up MongoDB Atlas M0 cluster & configure connection string | None | P0 | IN_PROGRESS | Successful async connection ping via PyMongo Async API (`AsyncMongoClient`). | `DEVELOPMENT_SETUP.md`, `database_schema.md` |
 
 ---
 
