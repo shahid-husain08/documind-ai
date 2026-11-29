@@ -100,21 +100,34 @@ async def run_mongodb_tests() -> Dict[str, Any]:
             # 4. Check Vector Search Index
             print("\n--- 4. Checking Atlas Vector Search Index ---")
             try:
-                # Attempt to query Atlas search indexes if supported
-                cursor = chunks_col.list_search_indexes()
-                indexes = await cursor.to_list(length=10)
+                # Attempt to query Atlas search indexes via PyMongo Async API
+                cursor = await chunks_col.list_search_indexes()
+                indexes = await cursor.to_list(length=20)
                 index_names = [idx.get("name") for idx in indexes]
-                if settings.ATLAS_VECTOR_INDEX_NAME in index_names:
-                    results["vector_index_status"] = "READY"
-                    print(f"[PASS] Vector search index '{settings.ATLAS_VECTOR_INDEX_NAME}' exists and is ready!")
+                print(f"[INFO] Total Search Indexes found on 'document_chunks': {len(indexes)}")
+                
+                target_idx = next((idx for idx in indexes if idx.get("name") == settings.ATLAS_VECTOR_INDEX_NAME), None)
+                if target_idx:
+                    status = target_idx.get("status", "ACTIVE")
+                    results["vector_index_status"] = status
+                    print(f"[PASS] Vector search index '{settings.ATLAS_VECTOR_INDEX_NAME}' exists! Status: {status}")
+                    
+                    # Verify fields in definition
+                    latest_def = target_idx.get("latestDefinition", target_idx.get("definition", {}))
+                    fields = latest_def.get("fields", [])
+                    print(f"[PASS] Index Fields defined: {len(fields)}")
+                    for f in fields:
+                        if f.get("type") == "vector":
+                            print(f"       - Vector path: '{f.get('path')}', Dimensions: {f.get('numDimensions')}, Metric: '{f.get('similarity')}'")
+                        elif f.get("type") == "filter":
+                            print(f"       - Filter path: '{f.get('path')}'")
                 else:
                     results["vector_index_status"] = "NOT_FOUND"
                     print(f"[INFO] Search index '{settings.ATLAS_VECTOR_INDEX_NAME}' was not found in active indexes.")
-                    print(f"[INFO] Found search indexes: {index_names}")
+                    print(f"[INFO] Found search index names: {index_names}")
             except Exception as idx_err:
                 results["vector_index_status"] = "UNVERIFIED_VIA_MQL"
-                print(f"[INFO] Search index query via MQL returned: {idx_err.__class__.__name__}")
-                print("       (Note: Free tier M0 clusters require index configuration via Atlas Web Console)")
+                print(f"[INFO] Search index query returned: {idx_err.__class__.__name__}: {idx_err}")
         except Exception as col_err:
             print(f"[FAIL] Error accessing collections: {col_err}")
     else:

@@ -18,10 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **FastEmbed Multilingual Model Validation:**
   - Verified native FastEmbed model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384-dim, Apache 2.0). Downloaded and cached ONNX model weights locally. Confirmed exact 384 dimensions.
   - Documented model registry analysis: `intfloat/multilingual-e5-small` requires custom registry definition, whereas `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` runs out-of-the-box natively.
-- **TASK-004 (MongoDB Async Module & Vector Search Blueprint):**
-  - Created centralized configuration module [backend/app/core/config.py](file:///d:/project/DocuMind-AI/backend/app/core/config.py) using `pydantic-settings`.
+- **TASK-004 (MongoDB Async Module & Atlas Vector Search Verification):**
+  - Created centralized configuration module [backend/app/core/config.py](file:///d:/project/DocuMind-AI/backend/app/core/config.py) using `pydantic-settings` reading from `.env` and `backend/.env`.
   - Implemented asynchronous database layer [backend/app/database/mongodb.py](file:///d:/project/DocuMind-AI/backend/app/database/mongodb.py) using official PyMongo Async API (`from pymongo import AsyncMongoClient`) with clean startup/shutdown hooks.
-  - Created verification suite [backend/test_mongodb_atlas.py](file:///d:/project/DocuMind-AI/backend/test_mongodb_atlas.py) testing async ping, database selection, collection access, and vector index definition blueprint (`vector_index_chunks`).
+  - Successfully connected to live MongoDB Atlas M0 cluster and executed asynchronous `admin.command("ping")` (`{'ok': 1}`).
+  - Verified collection access on `documind_db` (`document_chunks`, `documents`, `users`).
+  - Confirmed active Atlas Vector Search index `vector_index_chunks` (status: `READY`) on `document_chunks` with 384 dimensions, cosine similarity, and filter paths `org_id`, `workspace_id`, `document_id`.
+  - Created automated verification test [backend/test_mongodb_atlas.py](file:///d:/project/DocuMind-AI/backend/test_mongodb_atlas.py).
 
 ---
 
