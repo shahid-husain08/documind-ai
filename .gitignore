@@ -1,0 +1,128 @@
+# ==============================================================================
+# DocuMind AI — Git Ignore Rules
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables & Secrets (CRITICAL: NEVER COMMIT)
+# ------------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+*.env
+*.pem
+*.key
+*.cert
+*.crt
+secrets.json
+
+# ------------------------------------------------------------------------------
+# 2. Python & Virtual Environments
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+venv*/
+ENV/
+env/
+backend/venv/
+backend/env/
+.venv/
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# ------------------------------------------------------------------------------
+# 3. Node.js & Frontend Artifacts (Vite / React)
+# ------------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.stylelintcache
+
+# ------------------------------------------------------------------------------
+# 4. Uploaded Files & Local Binary Storage
+# ------------------------------------------------------------------------------
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+temp_uploads/
+*.pdf
+*.docx
+!backend/storage/uploads/*.gitkeep
+
+# ------------------------------------------------------------------------------
+# 5. Local AI Models, Weights & ONNX Caches
+# ------------------------------------------------------------------------------
+models/
+*.gguf
+*.onnx
+*.bin
+*.safetensors
+.ollama/
+.cache/
+hf_cache/
+
+# ------------------------------------------------------------------------------
+# 6. Temporary Files, Caches & Logs
+# ------------------------------------------------------------------------------
+*.log
+logs/
+*.tmp
+tmp/
+temp/
+
+# ------------------------------------------------------------------------------
+# 7. OS & IDE Metadata
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

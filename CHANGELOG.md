@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to DocuMind AI will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [0.2.0] - 2026-11-29
+
+### Added
+- **TASK-001 (Git & Root Configs):** Initialized Git repository, verified `.gitignore`, `.env.example`, and `README.md`. Ensured virtual environments, secrets, and raw uploaded binaries (`backend/storage/uploads/*`) are strictly excluded while retaining `.gitkeep`.
+- **TASK-002 (Backend Dependency Setup):**
+  - Created reproducible, pinned `backend/requirements.txt` with tested dependencies (FastAPI 0.165.0, PyMongo 4.20.2, FastEmbed 0.9.1, Pydantic 2.14.4, Uvicorn 0.55.0, pypdf 7.2.0, python-docx 1.2.0, python-jose 3.5.0, passlib 1.9.5, bcrypt 5.0.0, httpx 0.29.0).
+  - Created `backend/test_verification.py` automated test suite to verify core imports, PyMongo Async API (`AsyncMongoClient`) async lifecycle, and FastEmbed 384-dimensional ONNX vector generation on CPU.
+
+---
+
+## [0.1.1] - 2026-11-29
+
+### Changed
+- **MongoDB Driver Migration:** Replaced deprecated Motor (EOL May 14, 2026) with the official **PyMongo Async API (`from pymongo import AsyncMongoClient`)** via `pymongo>=4.9.0,<5.0.0` across all architecture, setup, decisions, tasks, and documentation files.
+- **Hardware Validation & Resource Bounds:** 
+  - Distinguished Qwen2.5 3B on-disk model weight size (1.93 GB) from actual active runtime RAM consumption (~2.30 GB – 2.50 GB including KV-cache and computation buffers).
+  - Explicitly locked context window configuration to `num_ctx: 4096` to keep KV-cache memory bounded (~200MB vs >1.2GB for 32K context).
+  - Established realistic CPU inference speeds (8–15 tokens/sec sustained; TTFT 1.5s–2.5s on modern 4-core CPU).
+  - Enforced strictly 1 active LLM generation stream on local 8GB setups via backend `asyncio.Semaphore(1)`.
+- **Embedding Model Architecture Validation:**
+  - Documented FastEmbed integration for `intfloat/multilingual-e5-small` (384-dim, MIT) via custom dynamic ONNX registration with required `"passage: "` and `"query: "` prefixes.
+  - Added tested, out-of-the-box native FastEmbed fallback: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384-dim, Apache 2.0, symmetric prefix).
+
+---
+
+## [0.1.0] - 2026-11-29
+
+### Added
+- **Complete Software Project Documentation Pack:**
+  - `docs/01_Product/PRD.md`: Comprehensive product vision, user personas, problem statement, feature classification (MVP, Phase 2, Future), and functional/non-functional requirements.
+  - `docs/01_Product/user_flows.md`: Complete end-to-end user journeys with sequence diagrams for authentication, document ingestion, conversational RAG, citations, summarization, and RBAC.
+  - `docs/01_Product/Acceptance_criteria.md`: BDD (Given-When-Then) acceptance criteria covering auth, tenant isolation, ingestion, chunking, vector search, RAG, citations, and 8GB RAM hardware compliance.
+  - `docs/02_Design/Design.md`: UI/UX design specifications, Tailwind CSS color tokens, typography scales, wireframes for 3-column layout, citation drawer, and WCAG 2.1 AA accessibility guidelines.
+  - `docs/03_Architecture/Architecture.md`: System topology, module boundaries, async REST API model, SSE streaming protocol, and Ollama integration architecture.
+  - `docs/03_Architecture/Tech_stack.md`: Technical justifications, versions, and trade-off analysis for React, TypeScript, Vite, Tailwind, FastAPI, PyMongo, MongoDB Atlas, Ollama Qwen2.5 3B, and multilingual-e5-small.
+  - `docs/03_Architecture/database_schema.md`: Complete BSON specifications, validation rules, relationships, tenant isolation invariant, and Atlas Vector Search index definition (`vector_index_chunks`, 384 dimensions).
+  - `docs/03_Architecture/API_documentation.md`: Full OpenAPI 3.1 REST API specification and Server-Sent Events (SSE) data contract.
+  - `docs/04_Development/Tasks.md`: Phase-wise implementation roadmap spanning Phase 0 through Phase 7 with task IDs, priorities, dependencies, and acceptance criteria references.
+  - `docs/04_Development/DEVELOPMENT_SETUP.md`: Step-by-step local workstation installation guide covering Ollama setup, MongoDB Atlas configuration, Python backend, React frontend, and 8GB RAM memory optimization rules.
+  - `docs/04_Development/TESTING_STRATEGY.md`: Multi-tier testing pyramid covering unit tests, integration tests, tenant isolation audits, security checks, and automated AI quality benchmarks.
+  - `docs/04_Development/DECISIONS.md`: Ten Architecture Decision Records (ADR 001 - ADR 010) establishing architectural precedents.
+  - `docs/05_AI_Engineering/RAG_PIPELINE.md`: Complete 16-step ingestion, retrieval, context assembly, and citation lifecycle.
+  - `docs/05_AI_Engineering/MODEL_CARDS_AND_LICENSES.md`: Formal model cards for Qwen2.5 3B Instruct and multilingual-e5-small, including licensing compliance matrix.
+  - `docs/05_AI_Engineering/AI_EVALUATION.md`: RAG Triad evaluation metrics (Context Relevance, Faithfulness, Answer Relevance), HitRate@5, and automated evaluation framework.
+  - `docs/06_Deployment/DEPLOYMENT.md`: Multi-stage Dockerfiles for backend and frontend, `docker-compose.yml`, Nginx reverse proxy configuration, and cloud hosting guides.
+  - `docs/07_Security/SECURITY.md`: Zero Trust security architecture, bcrypt password hashing, JWT session lifecycle, tenant isolation invariant, file validation, and prompt injection defenses.
+- **Root Project Infrastructure:**
+  - `README.md`: Central repository overview, badges, architectural diagrams, documentation sitemap, and quick start guide.
+  - `ANTIGRAVITY_PROMPT.md`: Master operating prompt and developer directive enforcing the 15 mandatory Antigravity development rules.
+  - `.env.example`: Comprehensive environment configuration template.
+  - `.gitignore`: Production-grade ignore rules for Python, Node.js, Vite, virtual environments, storage uploads, and secrets.

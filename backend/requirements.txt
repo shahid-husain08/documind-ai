@@ -1,0 +1,39 @@
+# ==============================================================================
+# DocuMind AI — Backend Dependencies (Reproducible Pinned Versions)
+# Python 3.11+ / Python 3.13 Compatible
+# Note: Motor is deprecated/EOL. Do NOT install motor.
+# Use official PyMongo Async API: from pymongo import AsyncMongoClient
+# ==============================================================================
+
+# Core Framework & Server
+fastapi==0.165.0
+uvicorn==0.55.0
+starlette==1.10.0
+
+# Data Validation & Settings
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+
+# Database: Official PyMongo Async API (AsyncMongoClient)
+pymongo==4.20.2
+dnspython==2.9.2
+
+# AI Inference & Local Embeddings
+fastembed==0.9.1
+onnxruntime==1.32.0
+ollama==0.6.3
+
+# Document Ingestion & Parsers
+pypdf==7.2.0
+python-docx==1.2.0
+
+# Security, Authentication & Cryptography
+python-jose[cryptography]==3.5.0
+passlib==1.9.5
+bcrypt==5.0.0
+cryptography==50.0.2
+
+# HTTP Client & Form Processing
+httpx==0.29.0
+python-multipart==0.0.34
